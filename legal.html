@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ironclad Vetting | Urban Void</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            card: '#27272a',
+                            border: '#3f3f46',
+                            text: '#d4d4d8',
+                            accent: '#22d3ee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Outfit"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vetting-step.active { border-color: #22d3ee; background: rgba(34, 211, 238, 0.05); }
+        .vetting-step.active i { color: #22d3ee; }
+        .glass-dark { background: rgba(9, 9, 11, 0.8); backdrop-filter: blur(10px); border: 1px solid #3f3f46; }
+    </style>
+</head>
+<body class="bg-void-black text-void-text font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-all duration-300 border-b border-void-border bg-void-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-head font-bold text-2xl tracking-tighter text-white">
+                URBAN<span class="text-void-accent">VOID</span>
+            </a>
+            <ul class="hidden lg:flex gap-8 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-void-accent transition">Home</a></li>
+                <li><a href="buy.html" class="hover:text-void-accent transition">Buy</a></li>
+                <li><a href="sell.html" class="hover:text-void-accent transition">Sell</a></li>
+                <li><a href="developers.html" class="hover:text-void-accent transition">New Projects</a></li>
+                <li><a href="interior.html" class="hover:text-void-accent transition">Interior</a></li>
+                <li><a href="legal.html" class="text-white border-b border-void-accent pb-1">Legal</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="#calc" class="hidden md:inline-block px-5 py-2 rounded-lg border border-void-border hover:border-void-accent transition text-xs font-bold uppercase tracking-widest">Fee Calc</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-44 pb-20 px-6 bg-void-dark border-b border-void-border overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/graphy-dark.png')] opacity-20"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-void-accent/10 text-void-accent text-[10px] font-bold uppercase tracking-widest mb-6 border border-void-accent/20">
+                <i class="fa-solid fa-shield-check"></i> Zero Litigation Policy
+            </span>
+            <h1 class="text-4xl md:text-7xl font-head font-bold text-white mb-8">Ironclad <span class="italic text-void-accent">Trust.</span></h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                In a market filled with "Bia Dalil" errors, Urban Void provides a 360° legal shield. We verify every deed so you can sleep soundly in your new home.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-12 bg-void-black">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-void-dark rounded-xl flex items-center justify-center text-void-accent border border-void-border shrink-0"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <div>
+                    <h4 class="text-white font-bold mb-1">Deep Trace</h4>
+                    <p class="text-xs text-gray-500">25-year title history check from Sub-Registry offices.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-void-dark rounded-xl flex items-center justify-center text-void-accent border border-void-border shrink-0"><i class="fa-solid fa-stamp"></i></div>
+                <div>
+                    <h4 class="text-white font-bold mb-1">Mutation Audit</h4>
+                    <p class="text-xs text-gray-500">Validation of the latest Namjari & DCR from AC Land.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-void-dark rounded-xl flex items-center justify-center text-void-accent border border-void-border shrink-0"><i class="fa-solid fa-gavel"></i></div>
+                <div>
+                    <h4 class="text-white font-bold mb-1">Court Clearance</h4>
+                    <p class="text-xs text-gray-500">Verification against pending civil suits and stay orders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-y border-void-border">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white text-center mb-16">The Vetting Lifecycle</h2>
+            
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="vetting-step active p-8 border border-void-border rounded-2xl transition duration-500" id="step1">
+                    <i class="fa-solid fa-file-invoice text-3xl mb-6 text-gray-600"></i>
+                    <h4 class="text-white font-bold mb-2">Paperwork</h4>
+                    <p class="text-sm text-gray-500">Collection of CS, SA, RS, BS Khatiyans and original deeds.</p>
+                </div>
+                <div class="vetting-step p-8 border border-void-border rounded-2xl transition duration-500" id="step2">
+                    <i class="fa-solid fa-building-columns text-3xl mb-6 text-gray-600"></i>
+                    <h4 class="text-white font-bold mb-2">Registry Search</h4>
+                    <p class="text-sm text-gray-500">Physical volume book search at the Sub-Registry office.</p>
+                </div>
+                <div class="vetting-step p-8 border border-void-border rounded-2xl transition duration-500" id="step3">
+                    <i class="fa-solid fa-map-location-dot text-3xl mb-6 text-gray-600"></i>
+                    <h4 class="text-white font-bold mb-2">Physical Survey</h4>
+                    <p class="text-sm text-gray-500">Measuring land dimensions and verifying actual possession.</p>
+                </div>
+                <div class="vetting-step p-8 border border-void-border rounded-2xl transition duration-500" id="step4">
+                    <i class="fa-solid fa-file-shield text-3xl mb-6 text-gray-600"></i>
+                    <h4 class="text-white font-bold mb-2">Final Report</h4>
+                    <p class="text-sm text-gray-500">Issuance of the 'Urban Void Vetted' seal of approval.</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button onclick="simulateVetting()" class="bg-void-accent text-black font-bold px-8 py-3 rounded-xl hover:bg-white transition shadow-lg shadow-void-accent/20">Watch Process</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="calc" class="py-24 px-6">
+        <div class="max-w-[900px] mx-auto bg-void-card border border-void-border rounded-[40px] p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <h2 class="text-3xl font-head font-bold text-white mb-2">Registration Fee Estimator</h2>
+            <p class="text-sm text-gray-500 mb-10">Calculate Govt. fees for property transfer in Dhaka City.</p>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="text-[10px] uppercase font-bold text-gray-500 tracking-widest block mb-2">Total Deed Value (BDT)</label>
+                    <input type="number" id="deedValue" placeholder="e.g. 5,000,000" class="w-full bg-void-black border border-void-border rounded-xl px-4 py-4 text-white text-xl outline-none focus:border-void-accent">
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-4 bg-void-dark rounded-xl border border-void-border">
+                        <p class="text-[9px] text-gray-500 uppercase font-bold mb-1">Reg. Fee (1%)</p>
+                        <p class="text-white font-head font-bold" id="resReg">৳ 0</p>
+                    </div>
+                    <div class="p-4 bg-void-dark rounded-xl border border-void-border">
+                        <p class="text-[9px] text-gray-500 uppercase font-bold mb-1">Stamp (1.5%)</p>
+                        <p class="text-white font-head font-bold" id="resStamp">৳ 0</p>
+                    </div>
+                    <div class="p-4 bg-void-dark rounded-xl border border-void-border">
+                        <p class="text-[9px] text-gray-500 uppercase font-bold mb-1">LGT (3%)</p>
+                        <p class="text-white font-head font-bold" id="resLGT">৳ 0</p>
+                    </div>
+                    <div class="p-4 bg-void-dark rounded-xl border border-void-border">
+                        <p class="text-[9px] text-gray-500 uppercase font-bold mb-1">VAT (2%)</p>
+                        <p class="text-white font-head font-bold" id="resVAT">৳ 0</p>
+                    </div>
+                </div>
+
+                <div class="bg-void-accent/10 p-6 rounded-2xl border border-void-accent/30 text-center">
+                    <p class="text-xs text-void-accent font-bold uppercase mb-1">Estimated Total Cost</p>
+                    <h3 class="text-4xl font-head font-bold text-white" id="totalCost">৳ 0</h3>
+                </div>
+
+                <button onclick="calculateFees()" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-void-accent transition uppercase tracking-widest text-xs">Calculate Fees</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-t border-void-border">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <h2 class="text-3xl font-head font-bold text-white mb-16">The Essential Checklist</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div class="p-6 bg-void-card border border-void-border rounded-2xl">
+                    <i class="fa-solid fa-file-contract text-void-accent mb-4 block"></i>
+                    <p class="text-xs font-bold uppercase text-white">Title Deed</p>
+                </div>
+                <div class="p-6 bg-void-card border border-void-border rounded-2xl">
+                    <i class="fa-solid fa-receipt text-void-accent mb-4 block"></i>
+                    <p class="text-xs font-bold uppercase text-white">Tax Receipt</p>
+                </div>
+                <div class="p-6 bg-void-card border border-void-border rounded-2xl">
+                    <i class="fa-solid fa-map text-void-accent mb-4 block"></i>
+                    <p class="text-xs font-bold uppercase text-white">CS/RS Porcha</p>
+                </div>
+                <div class="p-6 bg-void-card border border-void-border rounded-2xl">
+                    <i class="fa-solid fa-house-circle-check text-void-accent mb-4 block"></i>
+                    <p class="text-xs font-bold uppercase text-white">Mutation</p>
+                </div>
+                <div class="p-6 bg-void-card border border-void-border rounded-2xl">
+                    <i class="fa-solid fa-draw-polygon text-void-accent mb-4 block"></i>
+                    <p class="text-xs font-bold uppercase text-white">Mouza Map</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-black">
+        <div class="max-w-[1000px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12 text-center">Expert Council</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="flex gap-6 items-center">
+                    <div class="w-20 h-20 bg-gray-800 rounded-full border border-void-border overflow-hidden"><img src="https://randomuser.me/api/portraits/men/85.jpg" class="w-full h-full object-cover"></div>
+                    <div>
+                        <h4 class="text-white font-bold">Adv. S. Rahman</h4>
+                        <p class="text-xs text-void-accent font-bold uppercase mb-2">High Court Division</p>
+                        <p class="text-xs text-gray-500">15+ Years specializing in property litigation and deed drafting.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6 items-center">
+                    <div class="w-20 h-20 bg-gray-800 rounded-full border border-void-border overflow-hidden"><img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-full h-full object-cover"></div>
+                    <div>
+                        <h4 class="text-white font-bold">Barrister Nadia Ali</h4>
+                        <p class="text-xs text-void-accent font-bold uppercase mb-2">Corporate Counsel</p>
+                        <p class="text-xs text-gray-500">Expert in Joint Venture (JV) agreements between owners and developers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-void-dark border-y border-void-border">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <h3 class="text-xl font-head font-bold text-white mb-8">Vetting Quick Tips</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-4 py-2 bg-void-black border border-void-border rounded-lg text-xs">Verify NEC (Non-Encumbrance)</span>
+                <span class="px-4 py-2 bg-void-black border border-void-border rounded-lg text-xs">Check Warisan Certificate</span>
+                <span class="px-4 py-2 bg-void-black border border-void-border rounded-lg text-xs">Match NID with Deed</span>
+                <span class="px-4 py-2 bg-void-black border border-void-border rounded-lg text-xs">Audit Developer's RAJUK Plan</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1000px] mx-auto bg-void-card p-10 rounded-3xl border border-void-border relative">
+            <i class="fa-solid fa-quote-left text-5xl text-void-accent absolute -top-6 -left-6 opacity-30"></i>
+            <h3 class="text-2xl font-head font-bold text-white mb-6">A Close Call in Baridhara</h3>
+            <p class="text-gray-400 italic leading-relaxed">"Last month, our team caught a forged 'Via Dalil' on a plot in Baridhara. The seller appeared legitimate, but our registry search revealed the original volume book was missing pages. We saved our buyer from a ৳12 Crore scam."</p>
+            <p class="mt-6 text-void-accent font-bold text-sm">— Case Audit #2025-012</p>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center bg-void-black">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-6">Safe Assets Only.</h2>
+            <p class="text-gray-500 mb-10">Request a full legal audit of any property you're planning to buy, even if it's not listed with us.</p>
+            <a href="contact.html" class="bg-void-accent text-black font-bold px-10 py-4 rounded-xl hover:bg-white transition shadow-2xl">Book Legal Consult</a>
+        </div>
+    </section>
+
+    <footer class="bg-void-black pt-20 pb-10 px-6 border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-xs text-gray-600">
+            © 2026 Urban Void Legal Services. Verification is the first step of ownership.
+        </div>
+    </footer>
+
+    <script>
+        function simulateVetting() {
+            let current = 1;
+            const steps = [1, 2, 3, 4];
+            
+            const interval = setInterval(() => {
+                document.querySelectorAll('.vetting-step').forEach(el => el.classList.remove('active'));
+                document.getElementById('step' + steps[current-1]).classList.add('active');
+                
+                if(current === 4) clearInterval(interval);
+                current++;
+            }, 1000);
+        }
+
+        function calculateFees() {
+            const val = document.getElementById('deedValue').value;
+            if(!val) return;
+            
+            const reg = val * 0.01;
+            const stamp = val * 0.015;
+            const lgt = val * 0.03;
+            const vat = val * 0.02;
+            const total = reg + stamp + lgt + vat;
+
+            document.getElementById('resReg').innerText = '৳ ' + Math.round(reg).toLocaleString();
+            document.getElementById('resStamp').innerText = '৳ ' + Math.round(stamp).toLocaleString();
+            document.getElementById('resLGT').innerText = '৳ ' + Math.round(lgt).toLocaleString();
+            document.getElementById('resVAT').innerText = '৳ ' + Math.round(vat).toLocaleString();
+            document.getElementById('totalCost').innerText = '৳ ' + Math.round(total).toLocaleString();
+        }
+    </script>
+</body>
+</html>

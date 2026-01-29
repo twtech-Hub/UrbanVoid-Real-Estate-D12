@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Developers | Urban Void</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            card: '#27272a',
+                            border: '#3f3f46',
+                            text: '#d4d4d8',
+                            accent: '#22d3ee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Outfit"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-void-black text-void-text font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-all duration-300 border-b border-void-border bg-void-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-head font-bold text-2xl tracking-tighter text-white">
+                URBAN<span class="text-void-accent">VOID</span>
+            </a>
+            <ul class="hidden lg:flex gap-8 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-void-accent transition">Home</a></li>
+                <li><a href="buy.html" class="hover:text-void-accent transition">Buy</a></li>
+                <li><a href="sell.html" class="hover:text-void-accent transition">Sell</a></li>
+                <li><a href="developers.html" class="text-white border-b border-void-accent pb-1">New Projects</a></li>
+                <li><a href="interior.html" class="hover:text-void-accent transition">Interior</a></li>
+                <li><a href="legal.html" class="hover:text-void-accent transition">Legal</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block px-5 py-2 rounded-lg border border-void-border hover:border-void-accent hover:text-void-accent transition text-sm font-medium">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6 text-center border-b border-void-border">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-head font-bold text-white mb-6">Built for <span class="text-void-accent">Legacy.</span></h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">We only partner with Tier-1 developers who meet our 50-point structural and safety audit. Transparency from foundation to finishing.</p>
+        </div>
+    </header>
+
+    <section class="py-12 bg-void-dark">
+        <div class="max-w-[1200px] mx-auto flex flex-wrap justify-center gap-12 opacity-50 grayscale hover:grayscale-0 transition duration-500">
+            <div class="flex items-center gap-2 font-head font-bold text-xl"><i class="fa-solid fa-certificate text-void-accent"></i> RAJUK Approved</div>
+            <div class="flex items-center gap-2 font-head font-bold text-xl"><i class="fa-solid fa-shield-halved text-void-accent"></i> REHAB Member</div>
+            <div class="flex items-center gap-2 font-head font-bold text-xl"><i class="fa-solid fa-leaf text-void-accent"></i> Eco Certified</div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-void-accent/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200" class="relative rounded-3xl w-full h-[500px] object-cover border border-void-border">
+                <div class="absolute bottom-6 left-6 bg-void-black/80 backdrop-blur p-6 rounded-2xl border border-void-border max-w-xs">
+                    <p class="text-void-accent font-bold mb-1">Upcoming Landmark</p>
+                    <h3 class="text-white font-head font-bold text-2xl">The Void Tower</h3>
+                    <p class="text-sm text-gray-500">Scheduled Handover: Dec 2027</p>
+                </div>
+            </div>
+            <div>
+                <span class="text-void-accent text-xs font-bold uppercase tracking-widest mb-4 block">Primary Partner: Concord Group</span>
+                <h2 class="text-4xl font-head font-bold text-white mb-6">Revolutionizing Vertical Living.</h2>
+                <p class="text-gray-400 leading-relaxed mb-8">This project features Bangladesh's first earthquake-resistant core-wall technology capable of withstanding 8.0 magnitude tremors. Located in the heart of Tejgaon, it bridges commercial utility with luxury residences.</p>
+                
+                <div class="grid grid-cols-2 gap-8 border-t border-void-border pt-8 mb-8">
+                    <div>
+                        <p class="text-2xl font-head font-bold text-white">42</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">Stories</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-head font-bold text-white">2.5 Lac</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">Sqft Built Area</p>
+                    </div>
+                </div>
+                <button class="bg-void-accent text-black font-bold px-8 py-3 rounded-xl hover:bg-white transition shadow-lg shadow-void-accent/20">Download Project Book</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-y border-void-border">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12 text-center">Live Construction Status</h2>
+            <div class="space-y-12">
+                <div>
+                    <div class="flex justify-between items-end mb-4">
+                        <h4 class="text-white font-bold">Banani Waterfront</h4>
+                        <span class="text-void-accent font-bold">85% Complete</span>
+                    </div>
+                    <div class="w-full bg-void-black h-3 rounded-full overflow-hidden border border-void-border">
+                        <div class="bg-void-accent h-full w-[85%] transition-all duration-1000"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2 italic">Current Stage: Finishing & Paintwork</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-end mb-4">
+                        <h4 class="text-white font-bold">Gulshan Glass Villa</h4>
+                        <span class="text-void-accent font-bold">40% Complete</span>
+                    </div>
+                    <div class="w-full bg-void-black h-3 rounded-full overflow-hidden border border-void-border">
+                        <div class="bg-void-accent h-full w-[40%] transition-all duration-1000"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2 italic">Current Stage: 5th Floor Slab Casting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12">Elite Developers</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-void-card border border-void-border p-8 rounded-2xl hover:border-void-accent transition text-center group">
+                    <div class="w-16 h-16 bg-void-black rounded-full mx-auto mb-4 flex items-center justify-center text-void-accent text-2xl group-hover:scale-110 transition font-bold">S</div>
+                    <h4 class="text-white font-bold mb-1">Shanta Holdings</h4>
+                    <p class="text-[10px] text-gray-500 uppercase font-bold">12 Active Projects</p>
+                </div>
+                <div class="bg-void-card border border-void-border p-8 rounded-2xl hover:border-void-accent transition text-center group">
+                    <div class="w-16 h-16 bg-void-black rounded-full mx-auto mb-4 flex items-center justify-center text-void-accent text-2xl group-hover:scale-110 transition font-bold">B</div>
+                    <h4 class="text-white font-bold mb-1">Bashundhara Group</h4>
+                    <p class="text-[10px] text-gray-500 uppercase font-bold">RAJUK Block A-P</p>
+                </div>
+                <div class="bg-void-card border border-void-border p-8 rounded-2xl hover:border-void-accent transition text-center group">
+                    <div class="w-16 h-16 bg-void-black rounded-full mx-auto mb-4 flex items-center justify-center text-void-accent text-2xl group-hover:scale-110 transition font-bold">A</div>
+                    <h4 class="text-white font-bold mb-1">Asset Developments</h4>
+                    <p class="text-[10px] text-gray-500 uppercase font-bold">Luxury Focus</p>
+                </div>
+                <div class="bg-void-card border border-void-border p-8 rounded-2xl hover:border-void-accent transition text-center group">
+                    <div class="w-16 h-16 bg-void-black rounded-full mx-auto mb-4 flex items-center justify-center text-void-accent text-2xl group-hover:scale-110 transition font-bold">N</div>
+                    <h4 class="text-white font-bold mb-1">Navana Real Estate</h4>
+                    <p class="text-[10px] text-gray-500 uppercase font-bold">Mixed Use Specialist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <h2 class="text-3xl font-head font-bold text-white mb-16">The Investor's Edge</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <i class="fa-solid fa-chart-line text-4xl text-void-accent mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">Capital Growth</h3>
+                    <p class="text-sm text-gray-500">Buying during foundation phase typically yields 25-35% price appreciation by handover.</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-wallet text-4xl text-void-accent mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">Flexible Payment</h3>
+                    <p class="text-sm text-gray-500">Spread your investment across 36-48 months with zero-interest installments.</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-wand-magic-sparkles text-4xl text-void-accent mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-3">Custom Interiors</h3>
+                    <p class="text-sm text-gray-500">Early buyers can customize floor plans and select finishes during construction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-[1400px] mx-auto bg-void-accent p-12 rounded-3xl text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <h2 class="text-black font-head font-bold text-3xl mb-4">Are you a Landowner?</h2>
+                <p class="text-black/70 font-medium">Urban Void acts as your legal advisor and consultant to find the perfect Tier-1 developer for a Joint Venture on your plot.</p>
+            </div>
+            <a href="sell.html" class="bg-black text-white px-10 py-4 rounded-xl font-bold hover:scale-105 transition shadow-2xl">Partner with us</a>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="text-2xl font-head font-bold text-white mb-10">Monthly Site Logs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-void-card border border-void-border p-6 rounded-xl group cursor-pointer">
+                    <p class="text-void-accent text-xs font-bold mb-2">JAN 2026</p>
+                    <h4 class="text-white font-bold mb-2 group-hover:text-void-accent transition">Soil Test: Purbachal Sector 12</h4>
+                    <p class="text-xs text-gray-500">Successful completion of deep-bore soil testing for our upcoming duplex project.</p>
+                </div>
+                <div class="bg-void-card border border-void-border p-6 rounded-xl group cursor-pointer">
+                    <p class="text-void-accent text-xs font-bold mb-2">DEC 2025</p>
+                    <h4 class="text-white font-bold mb-2 group-hover:text-void-accent transition">Basement Casting: Banani Hub</h4>
+                    <p class="text-xs text-gray-500">Night-time continuous pour of 500 cubic meters of concrete completed.</p>
+                </div>
+                <div class="bg-void-card border border-void-border p-6 rounded-xl group cursor-pointer">
+                    <p class="text-void-accent text-xs font-bold mb-2">NOV 2025</p>
+                    <h4 class="text-white font-bold mb-2 group-hover:text-void-accent transition">Lift Installation: Gulshan Heights</h4>
+                    <p class="text-xs text-gray-500">High-speed smart lifts from Japan arrived at site for installation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[800px] mx-auto bg-void-card border border-void-border rounded-3xl p-10 text-center">
+            <h2 class="text-3xl font-head font-bold text-white mb-4">Request Developer Portfolio</h2>
+            <p class="text-gray-500 mb-10">Get full technical specs and floor plans for all active projects in one PDF.</p>
+            <form class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Work Email Address" class="flex-1 bg-void-black border border-void-border px-4 py-3 rounded-xl text-white outline-none focus:border-void-accent">
+                <button class="bg-white text-black font-bold px-8 py-3 rounded-xl hover:bg-void-accent transition">Download Now</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-void-black pt-20 pb-10 px-6 border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="font-head font-bold text-2xl text-white">URBAN<span class="text-void-accent">VOID</span></a>
+                <p class="text-gray-500 text-sm mt-4 leading-relaxed">Connecting you with the builders of Dhaka's future. Real estate you can trust.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Jump To</h4>
+                <ul class="space-y-2 text-sm text-gray-500 font-medium">
+                    <li><a href="buy.html" class="hover:text-void-accent">Properties</a></li>
+                    <li><a href="developers.html" class="hover:text-void-accent">New Launches</a></li>
+                    <li><a href="legal.html" class="hover:text-void-accent">Verification</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Company</h4>
+                <ul class="space-y-2 text-sm text-gray-500 font-medium">
+                    <li><a href="#" class="hover:text-void-accent">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-void-accent">Terms of Use</a></li>
+                    <li><a href="contact.html" class="hover:text-void-accent">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Follow</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-void-card flex items-center justify-center rounded-lg hover:bg-void-accent hover:text-black transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 bg-void-card flex items-center justify-center rounded-lg hover:bg-void-accent hover:text-black transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-void-border pt-8 text-center text-xs text-gray-600">
+            © 2026 Urban Void Ltd. | Dhaka, Bangladesh.
+        </div>
+    </footer>
+
+</body>
+</html>

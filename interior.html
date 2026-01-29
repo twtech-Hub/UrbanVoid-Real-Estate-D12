@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Studio | Urban Void</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            card: '#27272a',
+                            border: '#3f3f46',
+                            text: '#d4d4d8',
+                            accent: '#22d3ee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Outfit"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Before/After Slider */
+        .slider-container { position: relative; width: 100%; height: 500px; overflow: hidden; border-radius: 24px; }
+        .img-after { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1400'); background-size: cover; }
+        .img-before { position: absolute; top: 0; left: 0; width: 50%; height: 100%; background-image: url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=1400'); background-size: cover; border-right: 3px solid #22d3ee; }
+        .slider-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: #22d3ee; border-radius: 50%; cursor: ew-resize; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold; box-shadow: 0 0 20px rgba(34, 211, 238, 0.5); z-index: 10; }
+        
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-void-black text-void-text font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-all duration-300 border-b border-void-border bg-void-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-head font-bold text-2xl tracking-tighter text-white">
+                URBAN<span class="text-void-accent">VOID</span>
+            </a>
+            <ul class="hidden lg:flex gap-8 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-void-accent transition">Home</a></li>
+                <li><a href="buy.html" class="hover:text-void-accent transition">Buy</a></li>
+                <li><a href="sell.html" class="hover:text-void-accent transition">Sell</a></li>
+                <li><a href="developers.html" class="hover:text-void-accent transition">New Projects</a></li>
+                <li><a href="interior.html" class="text-white border-b border-void-accent pb-1">Interior</a></li>
+                <li><a href="legal.html" class="hover:text-void-accent transition">Legal</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="bg-void-accent text-black px-5 py-2 rounded-lg font-bold text-sm">Consult Architect</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-44 pb-24 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="text-void-accent text-xs font-bold uppercase tracking-[0.4em] mb-4 block">Transformation Studio</span>
+            <h1 class="text-5xl md:text-8xl font-head font-bold text-white mb-8">Minimalist <br> <span class="italic font-light">Soul.</span></h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">We turn concrete boxes into atmospheric sanctuaries. High-contrast design for the modern Dhaka lifestyle.</p>
+        </div>
+    </header>
+
+    <section class="py-12 px-6">
+        <div class="max-w-[1200px] mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-head font-bold text-white mb-2">The Transformation</h2>
+                <p class="text-sm text-gray-500">Drag the handle to see the result</p>
+            </div>
+            <div class="slider-container shadow-2xl" id="comparisonSlider">
+                <div class="img-after"></div>
+                <div class="img-before" id="beforeImg"></div>
+                <div class="slider-handle" id="handle"><i class="fa-solid fa-arrows-left-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-y border-void-border">
+        <div class="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-12 text-center">
+            <div class="fade-in">
+                <i class="fa-solid fa-wand-magic-sparkles text-3xl text-void-accent mb-6"></i>
+                <h3 class="text-xl font-bold text-white mb-3">Atmospheric</h3>
+                <p class="text-sm text-gray-500">Mastering shadows and light to create depth in compact urban apartments.</p>
+            </div>
+            <div class="fade-in">
+                <i class="fa-solid fa-cube text-3xl text-void-accent mb-6"></i>
+                <h3 class="text-xl font-bold text-white mb-3">Functional</h3>
+                <p class="text-sm text-gray-500">Every inch utilized. Smart hidden storage for a clutter-free environment.</p>
+            </div>
+            <div class="fade-in">
+                <i class="fa-solid fa-leaf text-3xl text-void-accent mb-6"></i>
+                <h3 class="text-xl font-bold text-white mb-3">Sustainable</h3>
+                <p class="text-sm text-gray-500">Locally sourced materials with zero-VOC finishes for a healthy home.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12">The Void Palette</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="aspect-square bg-[url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=400')] bg-cover rounded-2xl border border-void-border group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center"><span class="text-xs font-bold uppercase tracking-widest">Matte Oak</span></div>
+                </div>
+                <div class="aspect-square bg-void-card rounded-2xl border border-void-border flex items-center justify-center p-8 group cursor-pointer">
+                    <div class="w-full h-full bg-void-black rounded-lg border border-void-accent/30 group-hover:border-void-accent transition"></div>
+                </div>
+                <div class="aspect-square bg-[url('https://images.unsplash.com/photo-1511066922825-15e95ee51676?q=80&w=400')] bg-cover rounded-2xl border border-void-border group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center"><span class="text-xs font-bold uppercase tracking-widest">Raw Concrete</span></div>
+                </div>
+                <div class="aspect-square bg-void-card rounded-2xl border border-void-border flex flex-col items-center justify-center group cursor-pointer">
+                    <i class="fa-solid fa-brush text-void-accent mb-2"></i>
+                    <span class="text-[10px] uppercase font-bold text-gray-500">Brushed Steel</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-y border-void-border">
+        <div class="max-w-[1000px] mx-auto text-center">
+            <h2 class="text-3xl font-head font-bold text-white mb-12">Investment Packages</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-void-black p-8 rounded-3xl border border-void-border hover:border-void-accent transition group">
+                    <h4 class="text-white font-bold mb-2">Essential</h4>
+                    <p class="text-3xl font-head font-bold text-white mb-6">৳ 1.5k <span class="text-xs text-gray-500 font-normal">/sqft</span></p>
+                    <ul class="text-sm text-gray-500 space-y-3 mb-8 text-left">
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Ceiling Design</li>
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Premium Paint</li>
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Cabinet Work</li>
+                    </ul>
+                    <button class="w-full bg-void-card py-3 rounded-xl font-bold group-hover:bg-void-accent group-hover:text-black transition">Choose</button>
+                </div>
+                <div class="bg-void-black p-8 rounded-3xl border-2 border-void-accent relative transform md:-translate-y-4">
+                    <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-void-accent text-black text-[10px] font-bold px-4 py-1 rounded-full uppercase">Most Popular</span>
+                    <h4 class="text-white font-bold mb-2">Signature</h4>
+                    <p class="text-3xl font-head font-bold text-white mb-6">৳ 2.8k <span class="text-xs text-gray-500 font-normal">/sqft</span></p>
+                    <ul class="text-sm text-gray-500 space-y-3 mb-8 text-left">
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Custom Furniture</li>
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Smart Lighting</li>
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Wall Paneling</li>
+                    </ul>
+                    <button class="w-full bg-void-accent py-3 rounded-xl font-bold text-black transition">Choose</button>
+                </div>
+                <div class="bg-void-black p-8 rounded-3xl border border-void-border hover:border-void-accent transition group">
+                    <h4 class="text-white font-bold mb-2">Bespoke</h4>
+                    <p class="text-3xl font-head font-bold text-white mb-6">৳ 4.5k <span class="text-xs text-gray-500 font-normal">/sqft</span></p>
+                    <ul class="text-sm text-gray-500 space-y-3 mb-8 text-left">
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Imported Marble</li>
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Home Automation</li>
+                        <li><i class="fa-solid fa-check text-void-accent mr-2"></i> Full Turnkey</li>
+                    </ul>
+                    <button class="w-full bg-void-card py-3 rounded-xl font-bold group-hover:bg-void-accent group-hover:text-black transition">Choose</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12">Selected Works</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="h-80 rounded-3xl overflow-hidden grayscale hover:grayscale-0 transition duration-1000 relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition"><p class="text-white font-bold">Banani Lounge</p></div>
+                </div>
+                <div class="h-80 rounded-3xl overflow-hidden grayscale hover:grayscale-0 transition duration-1000 relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition"><p class="text-white font-bold">Minimal Kitchen</p></div>
+                </div>
+                <div class="h-80 rounded-3xl overflow-hidden grayscale hover:grayscale-0 transition duration-1000 relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800" class="w-full h-full object-cover">
+                    <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition"><p class="text-white font-bold">Penthouse Suite</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-t border-void-border">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12 text-center">How we work</h2>
+            <div class="space-y-8">
+                <div class="flex gap-6 border-l-2 border-void-border pl-8 relative">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-void-accent"></div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1">Concept Design</h4>
+                        <p class="text-sm text-gray-500">Initial mood boards and 2D floor plans within 7 days.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6 border-l-2 border-void-border pl-8 relative">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-void-border"></div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1">3D Visualization</h4>
+                        <p class="text-sm text-gray-500">Photorealistic renders to visualize every shadow and texture.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6 border-l-2 border-void-border pl-8 relative">
+                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-void-border"></div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1">Handover</h4>
+                        <p class="text-sm text-gray-500">Quality check and deep cleaning before you move in.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-black text-center">
+        <div class="max-w-[1000px] mx-auto rounded-[40px] overflow-hidden relative group cursor-pointer border border-void-border">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1200" class="w-full opacity-40 group-hover:scale-105 transition duration-1000">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-black text-2xl pl-1"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2"><p class="text-white font-head font-bold text-xl uppercase tracking-widest">Watch Showreel</p></div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-card border-t border-void-border">
+        <div class="max-w-[800px] mx-auto text-center">
+            <h2 class="text-3xl font-head font-bold text-white mb-10">Start Your Project</h2>
+            <form class="grid md:grid-cols-2 gap-4">
+                <input type="text" placeholder="Your Name" class="bg-void-black border border-void-border px-4 py-3 rounded-xl text-sm text-white focus:border-void-accent outline-none">
+                <input type="text" placeholder="Apartment Area (e.g. Gulshan)" class="bg-void-black border border-void-border px-4 py-3 rounded-xl text-sm text-white focus:border-void-accent outline-none">
+                <input type="number" placeholder="Size in Sq Ft" class="bg-void-black border border-void-border px-4 py-3 rounded-xl text-sm text-white focus:border-void-accent outline-none">
+                <button class="bg-void-accent text-black font-bold px-8 py-3 rounded-xl hover:bg-white transition">Request Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-void-black pt-20 pb-10 px-6 border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="font-head font-bold text-2xl text-white">URBAN<span class="text-void-accent">VOID</span></a>
+                <p class="text-gray-500 text-sm mt-4">Atmospheric living solutions for modern Dhaka.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Nav</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li><a href="buy.html" class="hover:text-void-accent">Buy</a></li>
+                    <li><a href="sell.html" class="hover:text-void-accent">Sell</a></li>
+                    <li><a href="legal.html" class="hover:text-void-accent">Legal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Follow</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 border border-void-border rounded-lg flex items-center justify-center hover:bg-void-accent hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 border border-void-border rounded-lg flex items-center justify-center hover:bg-void-accent hover:text-black transition"><i class="fa-brands fa-behance"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Studio</h4>
+                <p class="text-sm text-gray-500">Road 12, Banani, Dhaka<br>+880 1711 000 000</p>
+            </div>
+        </div>
+        <div class="text-center text-[10px] text-gray-600 border-t border-void-border pt-8">
+            © 2026 Urban Void Ltd. Minimalism is the ultimate sophistication.
+        </div>
+    </footer>
+
+    <script>
+        const slider = document.getElementById('comparisonSlider');
+        const beforeImg = document.getElementById('beforeImg');
+        const handle = document.getElementById('handle');
+
+        let isDragging = false;
+
+        const moveSlider = (e) => {
+            if (!isDragging) return;
+            let x = e.pageX || e.touches[0].pageX;
+            let containerRect = slider.getBoundingClientRect();
+            let position = ((x - containerRect.left) / containerRect.width) * 100;
+            
+            if (position < 0) position = 0;
+            if (position > 100) position = 100;
+
+            beforeImg.style.width = position + '%';
+            handle.style.left = position + '%';
+        };
+
+        handle.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', moveSlider);
+
+        // Touch events
+        handle.addEventListener('touchstart', () => isDragging = true);
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', moveSlider);
+    </script>
+</body>
+</html>

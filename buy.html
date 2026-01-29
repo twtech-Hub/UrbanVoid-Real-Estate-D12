@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Property | Urban Void</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            card: '#27272a',
+                            border: '#3f3f46',
+                            text: '#d4d4d8',
+                            accent: '#22d3ee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Outfit"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Checkbox */
+        .void-checkbox:checked {
+            background-color: #22d3ee;
+            border-color: #22d3ee;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #22d3ee;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #3f3f46;
+            border-radius: 2px;
+        }
+        /* List View Transitions */
+        .list-view .prop-card {
+            display: flex;
+            flex-direction: row;
+            height: 200px;
+        }
+        .list-view .prop-img {
+            width: 40%;
+            height: 100%;
+        }
+        .list-view .prop-content {
+            width: 60%;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-void-black text-void-text font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-all duration-300 border-b border-void-border bg-void-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-head font-bold text-2xl tracking-tighter text-white">
+                URBAN<span class="text-void-accent">VOID</span>
+            </a>
+            <ul class="hidden lg:flex gap-8 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-void-accent transition">Home</a></li>
+                <li><a href="buy.html" class="text-white">Buy</a></li>
+                <li><a href="sell.html" class="hover:text-void-accent transition">Sell</a></li>
+                <li><a href="developers.html" class="hover:text-void-accent transition">New Projects</a></li>
+                <li><a href="interior.html" class="hover:text-void-accent transition">Interior</a></li>
+                <li><a href="legal.html" class="hover:text-void-accent transition">Legal</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block px-5 py-2 rounded-lg border border-void-border hover:border-void-accent hover:text-void-accent transition text-sm font-medium">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-8 px-6 bg-void-dark border-b border-void-border">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                <div>
+                    <p class="text-void-accent text-xs font-bold uppercase tracking-widest mb-2">Market Inventory</p>
+                    <h1 class="text-4xl font-head font-bold text-white">Properties for Sale</h1>
+                </div>
+                
+                <div class="w-full md:w-auto flex bg-void-card rounded-lg p-1 border border-void-border">
+                    <input type="text" placeholder="Search ID, Location..." class="bg-transparent px-4 py-2 outline-none text-white w-64">
+                    <button class="bg-void-border px-4 py-2 rounded hover:bg-void-accent hover:text-black transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1400px] mx-auto px-6 py-12 grid lg:grid-cols-4 gap-8">
+        
+        <aside class="lg:col-span-1 space-y-8 h-fit sticky top-28 hidden lg:block">
+            
+            <div class="flex justify-between items-center pb-4 border-b border-void-border">
+                <h3 class="font-head font-bold text-white">Filters</h3>
+                <button class="text-xs text-void-accent hover:underline">Reset</button>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white mb-3">Location</h4>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" class="accent-void-accent w-4 h-4 bg-void-card border-void-border">
+                        <span class="text-sm group-hover:text-void-accent transition">Gulshan</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" class="accent-void-accent w-4 h-4 bg-void-card border-void-border">
+                        <span class="text-sm group-hover:text-void-accent transition">Banani</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" class="accent-void-accent w-4 h-4 bg-void-card border-void-border">
+                        <span class="text-sm group-hover:text-void-accent transition">Bashundhara R/A</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" class="accent-void-accent w-4 h-4 bg-void-card border-void-border">
+                        <span class="text-sm group-hover:text-void-accent transition">Dhanmondi</span>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white mb-3">Price Range</h4>
+                <input type="range" min="50" max="1000" value="250" class="w-full mb-2" oninput="updatePrice(this.value)">
+                <div class="flex justify-between text-xs text-void-accent">
+                    <span>50 Lac</span>
+                    <span id="priceDisplay" class="font-bold">2.5 Cr</span>
+                    <span>10 Cr+</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white mb-3">Type</h4>
+                <div class="flex flex-wrap gap-2">
+                    <button class="px-3 py-1 border border-void-border rounded text-xs hover:border-void-accent hover:text-void-accent transition">Apartment</button>
+                    <button class="px-3 py-1 bg-void-accent text-black rounded text-xs font-bold">Land</button>
+                    <button class="px-3 py-1 border border-void-border rounded text-xs hover:border-void-accent hover:text-void-accent transition">Commercial</button>
+                    <button class="px-3 py-1 border border-void-border rounded text-xs hover:border-void-accent hover:text-void-accent transition">Duplex</button>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white mb-3">Bedrooms</h4>
+                <div class="flex justify-between bg-void-card rounded p-1 border border-void-border">
+                    <button class="flex-1 py-1 text-xs hover:bg-void-border rounded transition">2</button>
+                    <button class="flex-1 py-1 text-xs bg-void-border text-white rounded font-bold">3</button>
+                    <button class="flex-1 py-1 text-xs hover:bg-void-border rounded transition">4</button>
+                    <button class="flex-1 py-1 text-xs hover:bg-void-border rounded transition">5+</button>
+                </div>
+            </div>
+
+            <button class="w-full bg-white text-black py-3 rounded-lg font-bold text-sm hover:bg-void-accent transition">Apply Filters</button>
+        </aside>
+
+        <main class="lg:col-span-3">
+            
+            <div class="flex justify-between items-center mb-8 bg-void-card p-4 rounded-xl border border-void-border">
+                <span class="text-sm">Showing <span class="text-white font-bold">12</span> Properties</span>
+                
+                <div class="flex items-center gap-4">
+                    <select class="bg-void-black border border-void-border rounded px-3 py-1 text-sm outline-none focus:border-void-accent">
+                        <option>Newest First</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                    </select>
+                    
+                    <div class="flex bg-void-black rounded p-1 border border-void-border">
+                        <button onclick="setView('grid')" class="p-2 hover:text-white transition text-void-accent"><i class="fa-solid fa-grid-2"></i></button>
+                        <button onclick="setView('list')" class="p-2 hover:text-white transition"><i class="fa-solid fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="listingContainer" class="grid md:grid-cols-2 gap-6 grid-view">
+                
+                <div class="prop-card bg-void-card border border-void-border rounded-xl overflow-hidden group hover:border-void-accent/50 transition duration-300">
+                    <div class="prop-img relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <span class="absolute top-3 left-3 bg-void-accent text-black text-[10px] font-bold px-2 py-1 rounded uppercase">Apartment</span>
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="prop-content p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-head font-bold text-white text-lg">Gulshan Avenue Residence</h3>
+                            <p class="text-void-accent font-bold">৳ 4.5 Cr</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4"><i class="fa-solid fa-location-dot mr-1"></i> Road 103, Gulshan 2</p>
+                        <div class="flex justify-between border-t border-void-border pt-4 text-xs text-gray-400">
+                            <span><i class="fa-solid fa-bed mr-1"></i> 3 Beds</span>
+                            <span><i class="fa-solid fa-bath mr-1"></i> 4 Baths</span>
+                            <span><i class="fa-solid fa-ruler-combined mr-1"></i> 2,400 sft</span>
+                        </div>
+                        <a href="details.html" class="block text-center mt-4 bg-void-border py-2 rounded text-xs font-bold text-white hover:bg-white hover:text-black transition">View Details</a>
+                    </div>
+                </div>
+
+                <div class="prop-card bg-void-card border border-void-border rounded-xl overflow-hidden group hover:border-void-accent/50 transition duration-300">
+                    <div class="prop-img relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600596542815-2a4d9f799054?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <span class="absolute top-3 left-3 bg-white text-black text-[10px] font-bold px-2 py-1 rounded uppercase">Duplex</span>
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="prop-content p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-head font-bold text-white text-lg">Banani Lakeview</h3>
+                            <p class="text-void-accent font-bold">৳ 6.2 Cr</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4"><i class="fa-solid fa-location-dot mr-1"></i> Road 11, Banani</p>
+                        <div class="flex justify-between border-t border-void-border pt-4 text-xs text-gray-400">
+                            <span><i class="fa-solid fa-bed mr-1"></i> 4 Beds</span>
+                            <span><i class="fa-solid fa-car mr-1"></i> 2 Park</span>
+                            <span><i class="fa-solid fa-ruler-combined mr-1"></i> 3,100 sft</span>
+                        </div>
+                        <a href="details.html" class="block text-center mt-4 bg-void-border py-2 rounded text-xs font-bold text-white hover:bg-white hover:text-black transition">View Details</a>
+                    </div>
+                </div>
+
+                <div class="prop-card bg-void-card border border-void-border rounded-xl overflow-hidden group hover:border-void-accent/50 transition duration-300">
+                    <div class="prop-img relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <span class="absolute top-3 left-3 bg-purple-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">Land</span>
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="prop-content p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-head font-bold text-white text-lg">Bashundhara Plot</h3>
+                            <p class="text-void-accent font-bold">৳ 95 Lac <span class="text-[10px] text-gray-500 font-normal">/katha</span></p>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4"><i class="fa-solid fa-location-dot mr-1"></i> Block I, Bashundhara</p>
+                        <div class="flex justify-between border-t border-void-border pt-4 text-xs text-gray-400">
+                            <span><i class="fa-solid fa-layer-group mr-1"></i> 5 Katha</span>
+                            <span><i class="fa-solid fa-compass mr-1"></i> South</span>
+                            <span><i class="fa-solid fa-file-contract mr-1"></i> Reg</span>
+                        </div>
+                        <a href="details.html" class="block text-center mt-4 bg-void-border py-2 rounded text-xs font-bold text-white hover:bg-white hover:text-black transition">View Details</a>
+                    </div>
+                </div>
+
+                <div class="prop-card bg-void-card border border-void-border rounded-xl overflow-hidden group hover:border-void-accent/50 transition duration-300">
+                    <div class="prop-img relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <span class="absolute top-3 left-3 bg-green-500 text-black text-[10px] font-bold px-2 py-1 rounded uppercase">Commercial</span>
+                        <button class="absolute top-3 right-3 text-white hover:text-red-500 transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="prop-content p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-head font-bold text-white text-lg">Tejgaon Office Floor</h3>
+                            <p class="text-void-accent font-bold">৳ 12 Cr</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4"><i class="fa-solid fa-location-dot mr-1"></i> Tejgaon I/A</p>
+                        <div class="flex justify-between border-t border-void-border pt-4 text-xs text-gray-400">
+                            <span><i class="fa-solid fa-briefcase mr-1"></i> Open Plan</span>
+                            <span><i class="fa-solid fa-elevator mr-1"></i> 4 Lifts</span>
+                            <span><i class="fa-solid fa-ruler-combined mr-1"></i> 4,000 sft</span>
+                        </div>
+                        <a href="details.html" class="block text-center mt-4 bg-void-border py-2 rounded text-xs font-bold text-white hover:bg-white hover:text-black transition">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 flex justify-center gap-2">
+                <button class="w-10 h-10 border border-void-border rounded hover:border-void-accent hover:text-void-accent transition"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="w-10 h-10 bg-void-accent text-black font-bold rounded">1</button>
+                <button class="w-10 h-10 border border-void-border rounded hover:border-void-accent hover:text-void-accent transition">2</button>
+                <button class="w-10 h-10 border border-void-border rounded hover:border-void-accent hover:text-void-accent transition">3</button>
+                <button class="w-10 h-10 border border-void-border rounded hover:border-void-accent hover:text-void-accent transition"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+        </main>
+    </div>
+
+    <section class="py-16 px-6 bg-void-dark border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-head font-bold text-white mb-4">Explore on Map</h2>
+                <p class="text-gray-500 mb-8">Visualize property prices across Dhaka's neighborhoods. Spot the up-and-coming areas like Purbachal and Bosila.</p>
+                <button class="bg-white text-black px-6 py-3 rounded-lg font-bold hover:bg-void-accent transition">Open Interactive Map</button>
+            </div>
+            <div class="h-64 bg-void-card rounded-2xl border border-void-border overflow-hidden relative group">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116834.009777843!2d90.3492857773295!3d23.78077774453049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087026b81%3A0x8fa563bbdd5904c2!2sDhaka!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition pointer-events-none"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6">
+        <div class="max-w-[1400px] mx-auto text-center mb-10">
+            <h2 class="text-2xl font-head font-bold text-white">Upcoming Launches</h2>
+        </div>
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-3 gap-6">
+            <div class="relative h-48 rounded-xl overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=600" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
+                    <h3 class="text-white font-bold text-lg border-b-2 border-void-accent pb-1">The Void Tower</h3>
+                </div>
+            </div>
+            <div class="relative h-48 rounded-xl overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=600" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
+                    <h3 class="text-white font-bold text-lg border-b-2 border-void-accent pb-1">Uttara Heights</h3>
+                </div>
+            </div>
+            <div class="relative h-48 rounded-xl overflow-hidden group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
+                    <h3 class="text-white font-bold text-lg border-b-2 border-void-accent pb-1">Purbachal Gateway</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-void-dark">
+        <div class="max-w-[1000px] mx-auto bg-void-card border border-void-border rounded-xl p-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <h3 class="text-xl font-bold text-white mb-2">Market Intelligence</h3>
+                <p class="text-sm text-gray-500">Dhaka property prices have increased by <span class="text-green-400 font-bold">+12%</span> in the last year.</p>
+            </div>
+            <div class="flex gap-8 text-center">
+                <div>
+                    <p class="text-2xl font-head font-bold text-void-accent">৳ 12k</p>
+                    <p class="text-[10px] text-gray-500 uppercase">Avg Price/Sqft</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-head font-bold text-void-accent">8.5%</p>
+                    <p class="text-[10px] text-gray-500 uppercase">Rental Yield</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 text-center border-t border-void-border">
+        <h2 class="text-2xl font-head font-bold text-white mb-4">Don't Miss a Deal</h2>
+        <p class="text-gray-500 mb-6">Get notified when new properties in Gulshan or Banani are listed.</p>
+        <div class="flex max-w-md mx-auto">
+            <input type="email" placeholder="Email address" class="bg-void-card border border-void-border px-4 py-3 rounded-l-lg text-white w-full outline-none focus:border-void-accent">
+            <button class="bg-void-accent text-black font-bold px-6 py-3 rounded-r-lg hover:bg-white transition">Alert Me</button>
+        </div>
+    </section>
+
+    <footer class="bg-void-black pt-20 pb-10 px-6 border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="font-head font-bold text-2xl text-white">URBAN<span class="text-void-accent">VOID</span></a>
+                <p class="text-gray-500 text-sm mt-4 leading-relaxed">Simplifying the real estate journey in Bangladesh with technology and transparency.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Explore</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li><a href="buy.html" class="hover:text-void-accent">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-void-accent">Sell Property</a></li>
+                    <li><a href="developers.html" class="hover:text-void-accent">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Company</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li><a href="contact.html" class="hover:text-void-accent">About Us</a></li>
+                    <li><a href="legal.html" class="hover:text-void-accent">Legal Services</a></li>
+                    <li><a href="contact.html" class="hover:text-void-accent">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Contact</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li>Gulshan 1, Dhaka-1212</li>
+                    <li>+880 1700 000 000</li>
+                    <li>hello@urbanvoid.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-void-border pt-8 text-center text-xs text-gray-600">
+            &copy; 2026 Urban Void Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Price Display Update
+        function updatePrice(val) {
+            const display = document.getElementById('priceDisplay');
+            if (val < 100) {
+                display.innerText = val + ' Lac';
+            } else {
+                let cr = (val / 100).toFixed(1);
+                display.innerText = cr + ' Cr';
+            }
+        }
+
+        // 2. View Toggle (Grid vs List)
+        function setView(view) {
+            const container = document.getElementById('listingContainer');
+            
+            if (view === 'list') {
+                container.classList.remove('grid', 'md:grid-cols-2', 'grid-view');
+                container.classList.add('flex', 'flex-col', 'list-view');
+            } else {
+                container.classList.remove('flex', 'flex-col', 'list-view');
+                container.classList.add('grid', 'md:grid-cols-2', 'grid-view');
+            }
+        }
+    </script>
+
+</body>
+</html>

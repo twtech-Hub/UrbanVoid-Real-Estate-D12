@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Glass House | Urban Void</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            card: '#27272a',
+                            border: '#3f3f46',
+                            text: '#d4d4d8',
+                            accent: '#22d3ee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Outfit"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .active-tab { border-bottom: 2px solid #22d3ee; color: white; }
+        .sticky-action-bar { bottom: 0; left: 0; width: 100%; z-index: 100; }
+    </style>
+</head>
+<body class="bg-void-black text-void-text font-body antialiased pb-20 md:pb-0">
+
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-all duration-300 border-b border-void-border bg-void-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-head font-bold text-2xl tracking-tighter text-white">
+                URBAN<span class="text-void-accent">VOID</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="buy.html" class="text-sm font-medium hover:text-void-accent transition"><i class="fa-solid fa-arrow-left mr-2"></i> Back to Search</a>
+                <button class="hidden md:block bg-void-accent text-black px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-white transition">Book Viewing</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-24 px-6 bg-void-dark">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-4 h-[60vh]">
+            <div class="lg:col-span-8 relative rounded-2xl overflow-hidden group">
+                <img id="mainHero" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200" class="w-full h-full object-cover transition duration-500">
+                <div class="absolute bottom-6 left-6 flex gap-2">
+                    <span class="bg-void-accent text-black px-3 py-1 rounded text-xs font-bold uppercase">Featured</span>
+                    <span class="bg-void-black/80 text-white px-3 py-1 rounded text-xs font-bold uppercase backdrop-blur-sm">ID: UV-9921</span>
+                </div>
+            </div>
+            <div class="lg:col-span-4 grid grid-rows-2 gap-4">
+                <div class="rounded-2xl overflow-hidden cursor-pointer" onclick="changeHero(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=600" class="w-full h-full object-cover hover:opacity-70 transition">
+                </div>
+                <div class="rounded-2xl overflow-hidden relative cursor-pointer" onclick="changeHero(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=600" class="w-full h-full object-cover hover:opacity-70 transition">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <span class="text-white font-bold">+12 Photos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-10 px-6 border-b border-void-border">
+        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <h1 class="text-3xl md:text-5xl font-head font-bold text-white mb-2">The Glass House Penthouse</h1>
+                <p class="text-lg text-gray-400"><i class="fa-solid fa-location-dot text-void-accent mr-2"></i> Road 90, Gulshan 2, Dhaka</p>
+            </div>
+            <div class="text-right">
+                <p class="text-[10px] uppercase font-bold text-void-accent tracking-[0.3em] mb-1">Asking Price</p>
+                <p class="text-4xl md:text-5xl font-head font-bold text-white">৳ 8.5 Crore</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-[1400px] mx-auto px-6 py-12 grid lg:grid-cols-3 gap-12">
+        
+        <div class="lg:col-span-2 space-y-12">
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-void-card p-6 rounded-2xl border border-void-border text-center">
+                    <i class="fa-solid fa-bed text-void-accent text-xl mb-2"></i>
+                    <p class="text-white font-bold">4 Bed</p>
+                    <p class="text-[10px] uppercase text-gray-500">Sleeping Areas</p>
+                </div>
+                <div class="bg-void-card p-6 rounded-2xl border border-void-border text-center">
+                    <i class="fa-solid fa-bath text-void-accent text-xl mb-2"></i>
+                    <p class="text-white font-bold">5 Bath</p>
+                    <p class="text-[10px] uppercase text-gray-500">Fully Fitted</p>
+                </div>
+                <div class="bg-void-card p-6 rounded-2xl border border-void-border text-center">
+                    <i class="fa-solid fa-ruler-combined text-void-accent text-xl mb-2"></i>
+                    <p class="text-white font-bold">4,200</p>
+                    <p class="text-[10px] uppercase text-gray-500">Sq Ft Area</p>
+                </div>
+                <div class="bg-void-card p-6 rounded-2xl border border-void-border text-center">
+                    <i class="fa-solid fa-compass text-void-accent text-xl mb-2"></i>
+                    <p class="text-white font-bold">South</p>
+                    <p class="text-[10px] uppercase text-gray-500">Facing</p>
+                </div>
+            </div>
+
+            <div class="border-b border-void-border flex gap-8 mb-8">
+                <button onclick="switchTab('desc')" id="tab-desc" class="pb-4 text-sm font-bold active-tab">Overview</button>
+                <button onclick="switchTab('specs')" id="tab-specs" class="pb-4 text-sm font-bold text-gray-500 hover:text-white transition">Specifications</button>
+                <button onclick="switchTab('location')" id="tab-location" class="pb-4 text-sm font-bold text-gray-500 hover:text-white transition">The Area</button>
+            </div>
+
+            <div id="content-desc" class="space-y-6 animate-fade-in">
+                <h3 class="text-2xl font-head font-bold text-white">Modern Luxury with a Lake View</h3>
+                <p class="leading-relaxed text-gray-400">
+                    Discover unparalleled elegance in this triplex penthouse. Designed by world-renowned architects, the Glass House features floor-to-ceiling double-glazed windows offering 270-degree views of the Gulshan skyline and lake.
+                </p>
+                <p class="leading-relaxed text-gray-400">
+                    The interior boasts Italian marble flooring, a private internal elevator, and a smart-home automation system that controls climate, lighting, and security at a touch.
+                </p>
+            </div>
+
+            <div id="content-specs" class="hidden grid grid-cols-2 gap-4 animate-fade-in">
+                <div class="p-4 border border-void-border rounded-xl flex justify-between">
+                    <span class="text-gray-500">Flooring</span>
+                    <span class="text-white">Italian Statuario</span>
+                </div>
+                <div class="p-4 border border-void-border rounded-xl flex justify-between">
+                    <span class="text-gray-500">Fittings</span>
+                    <span class="text-white">KOHLER/Grohe</span>
+                </div>
+                <div class="p-4 border border-void-border rounded-xl flex justify-between">
+                    <span class="text-gray-500">Lift</span>
+                    <span class="text-white">Schindler (2)</span>
+                </div>
+                <div class="p-4 border border-void-border rounded-xl flex justify-between">
+                    <span class="text-gray-500">Generator</span>
+                    <span class="text-white">Full Backup</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-head font-bold text-white mb-6">Building Features</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-square-check text-void-accent"></i> 24/7 Concierge</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-square-check text-void-accent"></i> Rooftop Infinity Pool</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-square-check text-void-accent"></i> Private Gym</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-square-check text-void-accent"></i> Driver's Lounge</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-square-check text-void-accent"></i> EV Charging Station</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-square-check text-void-accent"></i> Prayer Room</div>
+                </div>
+            </div>
+
+            <div class="bg-void-card border border-void-border rounded-3xl p-8 text-center">
+                <h3 class="text-xl font-head font-bold text-white mb-4">Floor Plans</h3>
+                <div class="aspect-video bg-void-black rounded-xl border border-dashed border-void-border flex items-center justify-center group cursor-pointer hover:border-void-accent transition">
+                    <i class="fa-solid fa-eye text-void-accent text-3xl mb-2 group-hover:scale-110 transition"></i>
+                    <span class="ml-4 text-gray-500">Click to expand layout</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-head font-bold text-white mb-6">Cinematic Tour</h3>
+                <div class="aspect-video rounded-3xl overflow-hidden relative border border-void-border group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=1200" class="w-full h-full object-cover group-hover:scale-105 transition duration-1000">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 bg-void-accent rounded-full flex items-center justify-center text-black text-2xl shadow-2xl shadow-void-accent/40 animate-pulse">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-head font-bold text-white mb-6">Location Insight</h3>
+                <div class="h-80 rounded-3xl border border-void-border overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116834.009777843!2d90.3492857773295!3d23.78077774453049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087026b81%3A0x8fa563bbdd5904c2!2sDhaka!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="space-y-8">
+            
+            <div class="bg-void-card border border-void-border rounded-3xl p-8 sticky top-28">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-void-accent rounded-full overflow-hidden border-2 border-void-accent">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold">Imran Ahmed</h4>
+                        <p class="text-xs text-void-accent font-bold uppercase tracking-widest">Premium Advisor</p>
+                    </div>
+                </div>
+                
+                <form class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full bg-void-black border border-void-border rounded-lg px-4 py-3 text-sm focus:border-void-accent outline-none">
+                    <input type="email" placeholder="Email Address" class="w-full bg-void-black border border-void-border rounded-lg px-4 py-3 text-sm focus:border-void-accent outline-none">
+                    <input type="text" placeholder="Phone Number" class="w-full bg-void-black border border-void-border rounded-lg px-4 py-3 text-sm focus:border-void-accent outline-none">
+                    <button class="w-full bg-void-accent text-black font-bold py-4 rounded-xl hover:bg-white transition shadow-lg shadow-void-accent/20">Schedule Viewing</button>
+                    <a href="https://wa.me/8801700000000" class="flex items-center justify-center gap-2 w-full border border-green-500 text-green-500 py-3 rounded-xl hover:bg-green-500 hover:text-white transition text-sm font-bold">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Chat
+                    </a>
+                </form>
+            </div>
+
+            <div class="bg-void-dark border border-void-border rounded-3xl p-8">
+                <h4 class="text-white font-head font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-calculator text-void-accent"></i> Mortgage Estimator</h4>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[10px] uppercase font-bold text-gray-500 block mb-2">Down Payment (%)</label>
+                        <input type="range" id="downPayment" min="10" max="50" value="30" class="w-full" oninput="updateEMI()">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1"><span id="downVal">30%</span></div>
+                    </div>
+                    <div class="pt-4 border-t border-void-border text-center">
+                        <p class="text-[10px] uppercase text-gray-500 mb-1 tracking-widest">Estimated Monthly EMI</p>
+                        <h5 class="text-3xl font-head font-bold text-white" id="emiResult">৳ 4,52,000</h5>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <section class="py-24 px-6 bg-void-dark border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12">Compare Similar Listings</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-void-black p-4 rounded-2xl border border-void-border group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=600" class="rounded-xl h-48 w-full object-cover mb-4 grayscale group-hover:grayscale-0 transition">
+                    <h4 class="text-white font-bold">Banani Waterfront</h4>
+                    <p class="text-void-accent font-bold">৳ 5.8 Cr</p>
+                </div>
+                <div class="bg-void-black p-4 rounded-2xl border border-void-border group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=600" class="rounded-xl h-48 w-full object-cover mb-4 grayscale group-hover:grayscale-0 transition">
+                    <h4 class="text-white font-bold">Dhanmondi Loft</h4>
+                    <p class="text-void-accent font-bold">৳ 4.2 Cr</p>
+                </div>
+                <div class="bg-void-black p-4 rounded-2xl border border-void-border group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=600" class="rounded-xl h-48 w-full object-cover mb-4 grayscale group-hover:grayscale-0 transition">
+                    <h4 class="text-white font-bold">Baridhara Villa</h4>
+                    <p class="text-void-accent font-bold">৳ 12.5 Cr</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="md:hidden sticky-action-bar fixed bottom-0 bg-void-black/95 backdrop-blur-xl border-t border-void-border p-4 flex gap-4">
+        <a href="tel:+8801700000000" class="flex-1 bg-void-card flex items-center justify-center rounded-xl text-white py-3 border border-void-border"><i class="fa-solid fa-phone"></i></a>
+        <button class="flex-[3] bg-void-accent text-black font-bold rounded-xl py-3 shadow-lg shadow-void-accent/30">Book Site Visit</button>
+    </div>
+
+    <footer class="bg-void-black pt-20 pb-10 px-6 border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-xs text-gray-600">
+            &copy; 2026 Urban Void Ltd. Built with Integrity.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Gallery Swapper
+        function changeHero(src) {
+            document.getElementById('mainHero').src = src;
+        }
+
+        // 2. Tab Switcher
+        function switchTab(tab) {
+            document.getElementById('content-desc').classList.add('hidden');
+            document.getElementById('content-specs').classList.add('hidden');
+            
+            document.getElementById('tab-desc').classList.remove('active-tab');
+            document.getElementById('tab-specs').classList.remove('active-tab');
+
+            document.getElementById('content-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).classList.add('active-tab');
+        }
+
+        // 3. EMI Calculator (Simplified for demo)
+        function updateEMI() {
+            const downPercent = document.getElementById('downPayment').value;
+            document.getElementById('downVal').innerText = downPercent + '%';
+            
+            const principal = 85000000 * (1 - (downPercent / 100));
+            const monthlyRate = 0.09 / 12; // 9% interest
+            const months = 240; // 20 years
+            
+            const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+            document.getElementById('emiResult').innerText = "৳ " + Math.round(emi).toLocaleString();
+        }
+        updateEMI();
+    </script>
+</body>
+</html>

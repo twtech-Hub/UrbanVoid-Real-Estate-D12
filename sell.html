@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Property | Urban Void</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            card: '#27272a',
+                            border: '#3f3f46',
+                            text: '#d4d4d8',
+                            accent: '#22d3ee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Outfit"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .step-pill.active { background-color: #22d3ee; color: #000; }
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="bg-void-black text-void-text font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-all duration-300 border-b border-void-border bg-void-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-head font-bold text-2xl tracking-tighter text-white">
+                URBAN<span class="text-void-accent">VOID</span>
+            </a>
+            <ul class="hidden lg:flex gap-8 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-void-accent transition">Home</a></li>
+                <li><a href="buy.html" class="hover:text-void-accent transition">Buy</a></li>
+                <li><a href="sell.html" class="text-white border-b border-void-accent pb-1">Sell</a></li>
+                <li><a href="developers.html" class="hover:text-void-accent transition">New Projects</a></li>
+                <li><a href="interior.html" class="hover:text-void-accent transition">Interior</a></li>
+                <li><a href="legal.html" class="hover:text-void-accent transition">Legal</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="#list-wizard" class="hidden md:inline-block px-5 py-2 rounded-lg bg-white text-black hover:bg-void-accent transition text-sm font-bold">List Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6 bg-void-dark border-b border-void-border">
+        <div class="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-void-accent text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Zero Listing Fees</span>
+                <h1 class="text-4xl md:text-6xl font-head font-bold text-white mb-6">Maximize the Value of Your <span class="text-void-accent italic">Asset.</span></h1>
+                <p class="text-lg text-gray-500 mb-8">Dhaka's most transparent selling experience. Reach 50,000+ verified buyers and get a dedicated agent to handle your legal vetting.</p>
+                <div class="flex gap-4">
+                    <a href="#valuation" class="px-6 py-3 bg-void-accent text-black font-bold rounded-xl hover:bg-white transition">Free Valuation</a>
+                    <a href="#list-wizard" class="px-6 py-3 border border-void-border text-white font-bold rounded-xl hover:border-void-accent hover:text-void-accent transition">Start Listing</a>
+                </div>
+            </div>
+            <div class="hidden lg:block relative">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-void-accent/10 rounded-full blur-3xl"></div>
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800" class="rounded-3xl border border-void-border shadow-2xl grayscale hover:grayscale-0 transition duration-700">
+            </div>
+        </div>
+    </header>
+
+    <section id="valuation" class="py-24 px-6 bg-void-black">
+        <div class="max-w-[1000px] mx-auto bg-void-card border border-void-border rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-head font-bold text-white mb-2">Smart Price Estimator</h2>
+                <p class="text-sm text-gray-500">Get a real-time estimate based on recent Dhaka market transactions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-xs font-bold text-gray-400 uppercase mb-2 block">Area/Neighborhood</label>
+                        <select id="locRate" class="w-full bg-void-black border border-void-border rounded-xl px-4 py-3 text-white outline-none focus:border-void-accent">
+                            <option value="18000">Gulshan 1/2 (৳18k/sft)</option>
+                            <option value="15000">Banani (৳15k/sft)</option>
+                            <option value="11000">Bashundhara R/A (৳11k/sft)</option>
+                            <option value="8500">Uttara (৳8.5k/sft)</option>
+                            <option value="7000">Dhanmondi (৳7k/sft)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-400 uppercase mb-2 block">Total Square Feet</label>
+                        <input type="number" id="sqft" placeholder="e.g. 2150" class="w-full bg-void-black border border-void-border rounded-xl px-4 py-3 text-white outline-none focus:border-void-accent">
+                    </div>
+                    <button onclick="estimatePrice()" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-void-accent transition">Calculate Estimate</button>
+                </div>
+                
+                <div class="bg-void-dark rounded-2xl p-8 border border-void-border text-center">
+                    <p class="text-[10px] uppercase font-bold text-gray-500 mb-1 tracking-widest">Est. Market Value</p>
+                    <h3 id="estDisplay" class="text-4xl md:text-5xl font-head font-bold text-void-accent">৳ 0.00</h3>
+                    <p class="text-xs text-gray-500 mt-4 italic">Estimated range: +/- 5% based on interior quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="list-wizard" class="py-24 px-6 bg-void-dark border-y border-void-border">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white text-center mb-12">List Your Property in 3 Minutes</h2>
+            
+            <div class="flex justify-between mb-10">
+                <div id="pill-1" class="step-pill active w-10 h-10 rounded-full flex items-center justify-center font-bold border border-void-border">1</div>
+                <div class="flex-1 h-px bg-void-border mt-5"></div>
+                <div id="pill-2" class="step-pill w-10 h-10 rounded-full flex items-center justify-center font-bold border border-void-border text-gray-500">2</div>
+                <div class="flex-1 h-px bg-void-border mt-5"></div>
+                <div id="pill-3" class="step-pill w-10 h-10 rounded-full flex items-center justify-center font-bold border border-void-border text-gray-500">3</div>
+            </div>
+
+            <div id="step-1" class="step-content active space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="py-4 border border-void-accent rounded-xl text-void-accent font-bold bg-void-accent/5">Apartment</button>
+                    <button class="py-4 border border-void-border rounded-xl hover:border-void-accent transition">Land/Plot</button>
+                </div>
+                <input type="text" placeholder="Full Address" class="w-full bg-void-black border border-void-border rounded-xl px-4 py-4 text-white outline-none focus:border-void-accent">
+                <button onclick="nextStep(2)" class="w-full bg-void-accent text-black font-bold py-4 rounded-xl">Continue</button>
+            </div>
+
+            <div id="step-2" class="step-content space-y-6">
+                <div class="border-2 border-dashed border-void-border rounded-2xl p-12 text-center hover:border-void-accent transition cursor-pointer">
+                    <i class="fa-solid fa-cloud-arrow-up text-4xl mb-4"></i>
+                    <p class="text-white font-bold">Upload Photos</p>
+                    <p class="text-xs text-gray-500">PNG, JPG up to 10MB each</p>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="nextStep(1)" class="flex-1 border border-void-border py-4 rounded-xl font-bold">Back</button>
+                    <button onclick="nextStep(3)" class="flex-1 bg-void-accent text-black font-bold py-4 rounded-xl">Almost There</button>
+                </div>
+            </div>
+
+            <div id="step-3" class="step-content space-y-6">
+                <input type="text" placeholder="Full Name" class="w-full bg-void-black border border-void-border rounded-xl px-4 py-4 text-white outline-none focus:border-void-accent">
+                <input type="tel" placeholder="Mobile Number (017...)" class="w-full bg-void-black border border-void-border rounded-xl px-4 py-4 text-white outline-none focus:border-void-accent">
+                <div class="flex gap-4">
+                    <button onclick="nextStep(2)" class="flex-1 border border-void-border py-4 rounded-xl font-bold">Back</button>
+                    <button class="flex-1 bg-white text-black font-bold py-4 rounded-xl" onclick="alert('Submission Simulated!')">Finish Listing</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-black">
+        <div class="max-w-[1400px] mx-auto text-center mb-16">
+            <h2 class="text-3xl font-head font-bold text-white mb-4">The Urban Void Edge</h2>
+            <p class="text-gray-500">We don't just list; we market your asset.</p>
+        </div>
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-8">
+            <div class="p-8 border border-void-border rounded-2xl hover:border-void-accent transition">
+                <i class="fa-solid fa-camera-retro text-3xl text-void-accent mb-6"></i>
+                <h4 class="text-white font-bold mb-2">HDR Photography</h4>
+                <p class="text-sm text-gray-500">Free professional shoot for every premium listing to make it stand out.</p>
+            </div>
+            <div class="p-8 border border-void-border rounded-2xl hover:border-void-accent transition">
+                <i class="fa-solid fa-scale-balanced text-3xl text-void-accent mb-6"></i>
+                <h4 class="text-white font-bold mb-2">Title Search</h4>
+                <p class="text-sm text-gray-500">We vet your documents upfront so buyers feel safe and close faster.</p>
+            </div>
+            <div class="p-8 border border-void-border rounded-2xl hover:border-void-accent transition">
+                <i class="fa-solid fa-bullhorn text-3xl text-void-accent mb-6"></i>
+                <h4 class="text-white font-bold mb-2">Omni-Channel</h4>
+                <p class="text-sm text-gray-500">Ads on Facebook, Google, and our private VIP investor circle.</p>
+            </div>
+            <div class="p-8 border border-void-border rounded-2xl hover:border-void-accent transition">
+                <i class="fa-solid fa-handshake text-3xl text-void-accent mb-6"></i>
+                <h4 class="text-white font-bold mb-2">Negotiation</h4>
+                <p class="text-sm text-gray-500">Our senior brokers handle the tough talks to get you the best price.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1">
+                <h2 class="text-3xl font-head font-bold text-white mb-6">Know Where the Demand Is</h2>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-bold text-white">Gulshan & Banani</span>
+                            <span class="text-xs text-green-400">Very High Demand</span>
+                        </div>
+                        <div class="w-full bg-void-black h-2 rounded-full overflow-hidden">
+                            <div class="bg-void-accent h-full w-[95%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-bold text-white">Purbachal (Land)</span>
+                            <span class="text-xs text-void-accent">High Demand</span>
+                        </div>
+                        <div class="w-full bg-void-black h-2 rounded-full overflow-hidden">
+                            <div class="bg-void-accent h-full w-[80%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-bold text-white">Bashundhara R/A</span>
+                            <span class="text-xs text-void-accent">Steady Demand</span>
+                        </div>
+                        <div class="w-full bg-void-black h-2 rounded-full overflow-hidden">
+                            <div class="bg-void-accent h-full w-[70%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 h-80 bg-void-card rounded-3xl border border-void-border overflow-hidden relative group">
+                <iframe src="http://googleusercontent.com/maps.google.com/heatmap" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
+                <div class="absolute inset-0 bg-void-accent/10 pointer-events-none"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-[1200px] mx-auto bg-gradient-to-r from-void-black to-void-dark border border-void-border p-12 rounded-[40px] flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1">
+                <h3 class="text-3xl font-head font-bold text-white mb-4">Landowner? Think Joint Venture.</h3>
+                <p class="text-gray-500 mb-6">Partner with Tier-1 developers instead of selling outright. We handle the sharing ratio negotiation and legal safety of your land.</p>
+                <button class="px-8 py-3 bg-white text-black font-bold rounded-xl hover:bg-void-accent transition">Request Proposal</button>
+            </div>
+            <div class="w-full md:w-1/3 flex justify-center">
+                <i class="fa-solid fa-city text-[120px] text-void-accent opacity-20"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-t border-void-border">
+        <div class="max-w-[800px] mx-auto text-center">
+            <i class="fa-solid fa-quote-left text-5xl text-void-accent mb-8 opacity-30"></i>
+            <h3 class="text-2xl md:text-3xl font-light italic text-white mb-8">"I was skeptical about listing my Mirpur apartment online, but Urban Void brought 5 verified buyers in the first week. The closing process was incredibly smooth."</h3>
+            <p class="font-bold text-white">Mrs. Sadia Islam</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Sold Apartment in 12 Days</p>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-black">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white text-center mb-12">Common Questions</h2>
+            <div class="space-y-4">
+                <details class="group bg-void-card border border-void-border rounded-2xl p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-white">How much do you charge? <i class="fa-solid fa-chevron-down text-void-accent transition group-open:rotate-180"></i></summary>
+                    <p class="text-sm text-gray-500 mt-4 leading-relaxed">Listing is 100% free. We only charge a standard 2% success fee on the final sale price upon registration.</p>
+                </details>
+                <details class="group bg-void-card border border-void-border rounded-2xl p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-white">How do you verify buyers? <i class="fa-solid fa-chevron-down text-void-accent transition group-open:rotate-180"></i></summary>
+                    <p class="text-sm text-gray-500 mt-4 leading-relaxed">We pre-screen buyers for financial capacity (bank pre-approval) before bringing them to your property for a visit.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-void-dark text-center border-t border-void-border">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+                <p class="text-4xl font-head font-bold text-white mb-1">৳ 500Cr+</p>
+                <p class="text-xs uppercase text-gray-500 tracking-widest">In Managed Assets</p>
+            </div>
+            <div>
+                <p class="text-4xl font-head font-bold text-white mb-1">1500+</p>
+                <p class="text-xs uppercase text-gray-500 tracking-widest">Verified Landowners</p>
+            </div>
+            <div>
+                <p class="text-4xl font-head font-bold text-white mb-1">4.9/5</p>
+                <p class="text-xs uppercase text-gray-500 tracking-widest">Vendor Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-void-black pt-20 pb-10 px-6 border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="font-head font-bold text-2xl text-white">URBAN<span class="text-void-accent">VOID</span></a>
+                <p class="text-gray-500 text-sm mt-4 leading-relaxed">The modern standard for real estate in Dhaka.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li><a href="buy.html" class="hover:text-void-accent">Buy</a></li>
+                    <li><a href="sell.html" class="hover:text-void-accent">Sell</a></li>
+                    <li><a href="developers.html" class="hover:text-void-accent">Developers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Help</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li><a href="legal.html" class="hover:text-void-accent">Legal Verification</a></li>
+                    <li><a href="contact.html" class="hover:text-void-accent">Privacy Policy</a></li>
+                    <li><a href="contact.html" class="hover:text-void-accent">Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Newsletter</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Email" class="bg-void-card border border-void-border px-3 py-2 rounded-l-lg outline-none w-full text-xs">
+                    <button class="bg-void-accent px-4 py-2 rounded-r-lg text-black font-bold text-xs">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-[10px] text-gray-600 border-t border-void-border pt-8">
+            © 2026 Urban Void Real Estate. No Bull. Just Results.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Valuation Calculator
+        function estimatePrice() {
+            const rate = document.getElementById('locRate').value;
+            const sqft = document.getElementById('sqft').value;
+            const display = document.getElementById('estDisplay');
+
+            if(sqft > 0) {
+                const total = rate * sqft;
+                const formatted = (total / 10000000).toFixed(2);
+                display.innerText = "৳ " + formatted + " Cr";
+            } else {
+                alert("Please enter valid square feet.");
+            }
+        }
+
+        // 2. Multi-Step Wizard
+        function nextStep(step) {
+            // Hide all content
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            // Show current
+            document.getElementById('step-' + step).classList.add('active');
+            
+            // Update Pills
+            document.querySelectorAll('.step-pill').forEach(pill => {
+                pill.classList.remove('active');
+                pill.classList.add('text-gray-500');
+            });
+            for(let i=1; i<=step; i++) {
+                document.getElementById('pill-' + i).classList.add('active');
+                document.getElementById('pill-' + i).classList.remove('text-gray-500');
+            }
+        }
+    </script>
+</body>
+</html>

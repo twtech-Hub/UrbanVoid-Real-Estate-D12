@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support | Urban Void</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            black: '#09090b',
+                            dark: '#18181b',
+                            card: '#27272a',
+                            border: '#3f3f46',
+                            text: '#d4d4d8',
+                            accent: '#22d3ee'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Outfit"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .map-dark { filter: invert(90%) hue-rotate(180deg) contrast(1.2) grayscale(1); }
+        .location-btn.active { border-color: #22d3ee; color: white; background: rgba(34, 211, 238, 0.05); }
+    </style>
+</head>
+<body class="bg-void-black text-void-text font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-all duration-300 border-b border-void-border bg-void-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-head font-bold text-2xl tracking-tighter text-white">
+                URBAN<span class="text-void-accent">VOID</span>
+            </a>
+            <ul class="hidden lg:flex gap-8 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-void-accent transition">Home</a></li>
+                <li><a href="buy.html" class="hover:text-void-accent transition">Buy</a></li>
+                <li><a href="sell.html" class="hover:text-void-accent transition">Sell</a></li>
+                <li><a href="developers.html" class="hover:text-void-accent transition">New Projects</a></li>
+                <li><a href="interior.html" class="hover:text-void-accent transition">Interior</a></li>
+                <li><a href="legal.html" class="hover:text-void-accent transition">Legal</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="tel:+8801700000000" class="text-void-accent font-bold text-sm hidden md:block underline underline-offset-8 decoration-void-accent/30 hover:decoration-void-accent transition">+880 1700 000 000</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-44 pb-20 px-6 bg-void-dark border-b border-void-border">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-7xl font-head font-bold text-white mb-6">Let's Talk <span class="text-void-accent italic">Space.</span></h1>
+            <p class="text-lg text-gray-500 max-w-xl mx-auto">Our advisors are available 7 days a week to assist with viewings, valuations, and legal vetting.</p>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 bg-void-black -mt-10 relative z-10">
+        <div class="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-6">
+            <div class="bg-void-card border border-void-border p-8 rounded-3xl group hover:border-void-accent transition">
+                <i class="fa-solid fa-headset text-2xl text-void-accent mb-4"></i>
+                <h4 class="text-white font-bold mb-2">General Support</h4>
+                <p class="text-sm text-gray-500 mb-4">Questions about listings or services.</p>
+                <a href="mailto:support@urbanvoid.bd" class="text-white font-bold text-sm hover:text-void-accent">support@urbanvoid.bd</a>
+            </div>
+            <div class="bg-void-card border border-void-border p-8 rounded-3xl group hover:border-void-accent transition">
+                <i class="fa-solid fa-building-circle-check text-2xl text-void-accent mb-4"></i>
+                <h4 class="text-white font-bold mb-2">Corporate Sales</h4>
+                <p class="text-sm text-gray-500 mb-4">Bulk bookings & commercial floors.</p>
+                <p class="text-white font-bold text-sm">+880 1711 999 888</p>
+            </div>
+            <div class="bg-void-card border border-void-border p-8 rounded-3xl group hover:border-void-accent transition">
+                <i class="fa-solid fa-scale-balanced text-2xl text-void-accent mb-4"></i>
+                <h4 class="text-white font-bold mb-2">Legal Desk</h4>
+                <p class="text-sm text-gray-500 mb-4">Verification & Deed assistance.</p>
+                <p class="text-white font-bold text-sm">Mon-Fri, 10am-6pm</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto bg-void-dark rounded-[40px] border border-void-border overflow-hidden flex flex-col lg:flex-row shadow-2xl">
+            
+            <div class="lg:w-1/2 p-8 md:p-16 relative">
+                <h3 class="text-3xl font-head font-bold text-white mb-8">Send an Inquiry</h3>
+                
+                <form id="contactForm" onsubmit="handleForm(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold text-gray-500 tracking-widest">Full Name</label>
+                            <input type="text" required class="w-full bg-void-black border border-void-border rounded-xl px-4 py-3 text-white focus:border-void-accent outline-none">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold text-gray-500 tracking-widest">Phone Number</label>
+                            <input type="tel" required class="w-full bg-void-black border border-void-border rounded-xl px-4 py-3 text-white focus:border-void-accent outline-none">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-bold text-gray-500 tracking-widest">Service Required</label>
+                        <select class="w-full bg-void-black border border-void-border rounded-xl px-4 py-3 text-white focus:border-void-accent outline-none appearance-none cursor-pointer">
+                            <option>Buy Property</option>
+                            <option>Sell My Asset</option>
+                            <option>Legal Verification</option>
+                            <option>Interior Design</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-bold text-gray-500 tracking-widest">Message</label>
+                        <textarea rows="4" class="w-full bg-void-black border border-void-border rounded-xl px-4 py-3 text-white focus:border-void-accent outline-none resize-none"></textarea>
+                    </div>
+                    <button id="submitBtn" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-void-accent transition shadow-lg shadow-void-accent/20">Initialize Contact</button>
+                </form>
+
+                <div id="successBox" class="hidden absolute inset-0 bg-void-dark flex flex-col items-center justify-center p-12 text-center animate-fade-in z-20">
+                    <div class="w-20 h-20 bg-void-accent/10 text-void-accent rounded-full flex items-center justify-center text-3xl mb-6 border border-void-accent/30"><i class="fa-solid fa-check"></i></div>
+                    <h4 class="text-2xl font-head font-bold text-white mb-2">Signal Received.</h4>
+                    <p class="text-gray-500 mb-8">A specialized advisor will reach out to your provided number shortly.</p>
+                    <button onclick="location.reload()" class="text-xs font-bold text-void-accent border-b border-void-accent pb-1">Reset Form</button>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 min-h-[400px] bg-void-black relative">
+                <iframe src="http://googleusercontent.com/maps.google.com/4" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="map-dark opacity-50 hover:opacity-100 transition duration-1000"></iframe>
+                <div class="absolute bottom-8 left-8 p-6 glass-dark rounded-2xl max-w-xs">
+                    <h4 class="text-white font-bold mb-1">Urban Void HQ</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Level 8, Crystal Tower,<br>Gulshan Avenue, Dhaka-1212</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-dark border-y border-void-border">
+        <div class="max-w-[1000px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12 text-center">Our Hubs</h2>
+            <div class="flex flex-col md:flex-row gap-4">
+                <button onclick="switchBranch('gulshan')" id="btn-gulshan" class="location-btn active flex-1 p-6 border border-void-border rounded-2xl text-left transition">
+                    <h4 class="font-bold">Gulshan 1</h4>
+                    <p class="text-xs text-gray-500 mt-1">Main Headquarters & Sales</p>
+                </button>
+                <button onclick="switchBranch('uttara')" id="btn-uttara" class="location-btn flex-1 p-6 border border-void-border rounded-2xl text-left transition">
+                    <h4 class="font-bold">Uttara</h4>
+                    <p class="text-xs text-gray-500 mt-1">Project Management Office</p>
+                </button>
+                <button onclick="switchBranch('purbachal')" id="btn-purbachal" class="location-btn flex-1 p-6 border border-void-border rounded-2xl text-left transition">
+                    <h4 class="font-bold">Purbachal</h4>
+                    <p class="text-xs text-gray-500 mt-1">Land Records & Site Office</p>
+                </button>
+            </div>
+            
+            <div class="mt-8 p-8 bg-void-card border border-void-border rounded-3xl">
+                <div id="branch-info" class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div>
+                        <h4 id="branchName" class="text-xl font-bold text-white">Gulshan 1 Headquarters</h4>
+                        <p id="branchAddr" class="text-sm text-gray-500 mt-2">Crystal Tower, Plot 14, Road 1, Gulshan Avenue, Dhaka.</p>
+                    </div>
+                    <a href="#" class="bg-void-border px-6 py-3 rounded-xl text-xs font-bold hover:bg-white hover:text-black transition">Get Directions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-void-black">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="text-3xl font-head font-bold text-white mb-12 text-center">Frequently Asked</h2>
+            <div class="space-y-4">
+                <details class="group bg-void-card border border-void-border rounded-2xl p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-white">Do you charge for site visits? <i class="fa-solid fa-plus text-void-accent transition group-open:rotate-45"></i></summary>
+                    <p class="text-sm text-gray-500 mt-4 leading-relaxed">No. All initial site visits within Dhaka city limits are complimentary. We provide transport from our Gulshan HQ for premium listings.</p>
+                </details>
+                <details class="group bg-void-card border border-void-border rounded-2xl p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-white">Are you open on Fridays? <i class="fa-solid fa-plus text-void-accent transition group-open:rotate-45"></i></summary>
+                    <p class="text-sm text-gray-500 mt-4 leading-relaxed">Yes, our Sales and Customer Support teams are active on Fridays from 3:00 PM to 8:00 PM to facilitate client viewings.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-void-dark text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.4em] text-gray-600 mb-8">Join the Community</p>
+        <div class="flex justify-center gap-10">
+            <a href="#" class="text-3xl text-gray-500 hover:text-void-accent transition"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="text-3xl text-gray-500 hover:text-void-accent transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="text-3xl text-gray-500 hover:text-void-accent transition"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" class="text-3xl text-gray-500 hover:text-void-accent transition"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </section>
+
+    <div class="fixed bottom-8 right-8 z-50">
+        <a href="https://wa.me/8801700000000" class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl shadow-2xl hover:scale-110 transition duration-300 relative group">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="absolute right-full mr-4 bg-white text-black px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition">Chat with an Advisor</span>
+        </a>
+    </div>
+
+    <footer class="bg-void-black pt-20 pb-10 px-6 border-t border-void-border">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <a href="#" class="font-head font-bold text-3xl text-white">URBAN<span class="text-void-accent">VOID</span></a>
+            <div class="flex justify-center gap-8 mt-10 mb-10 text-sm font-medium text-gray-500">
+                <a href="buy.html" class="hover:text-white">Buy</a>
+                <a href="sell.html" class="hover:text-white">Sell</a>
+                <a href="legal.html" class="hover:text-white">Legal</a>
+                <a href="developers.html" class="hover:text-white">Projects</a>
+            </div>
+            <p class="text-[10px] text-gray-700 uppercase tracking-widest">© 2026 Urban Void Ltd. | Built for the Future of Bangladesh.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Form Simulation
+        function handleForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Transmitting...";
+            btn.classList.add('opacity-50', 'pointer-events-none');
+            
+            setTimeout(() => {
+                document.getElementById('successBox').classList.remove('hidden');
+                document.getElementById('successBox').classList.add('flex');
+            }, 1500);
+        }
+
+        // 2. Branch Switcher
+        const branches = {
+            gulshan: { name: "Gulshan 1 Headquarters", addr: "Crystal Tower, Plot 14, Road 1, Gulshan Avenue, Dhaka." },
+            uttara: { name: "Uttara Project Office", addr: "House 45, Sector 7, Sonargaon Janpath, Uttara, Dhaka." },
+            purbachal: { name: "Purbachal Records Hub", addr: "Purbachal New City, Sector 12, Site Office 4, Dhaka." }
+        };
+
+        function switchBranch(id) {
+            // UI Toggle
+            document.querySelectorAll('.location-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + id).classList.add('active');
+            
+            // Text Update
+            document.getElementById('branchName').innerText = branches[id].name;
+            document.getElementById('branchAddr').innerText = branches[id].addr;
+        }
+    </script>
+</body>
+</html>
